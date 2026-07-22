@@ -1,0 +1,130 @@
+<section class="newsletter">
+  <div class="newsletter-wrapper">
+    <h2 class="newsletter-heading">{{ section.settings.heading }}</h2>
+    <p class="newsletter-description">{{ section.settings.description }}</p>
+
+    <form method="post" action="/contact" class="newsletter-form">
+      <div class="form-group">
+        <input 
+          type="email" 
+          name="contact[email]" 
+          class="newsletter-input"
+          placeholder="Enter your email"
+          required
+        >
+        <button type="submit" class="btn btn-primary btn-newsletter">Subscribe</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<style>
+  .newsletter {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+    color: white;
+    padding: 3rem 1.5rem;
+  }
+
+  .newsletter-wrapper {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .newsletter-heading {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: white;
+  }
+
+  .newsletter-description {
+    font-size: 1rem;
+    margin-bottom: 2rem;
+    opacity: 0.95;
+  }
+
+  .newsletter-form {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .form-group {
+    width: 100%;
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .newsletter-input {
+    flex: 1;
+    padding: 1rem;
+    border: none;
+    border-radius: 4px;
+    background: white;
+    color: var(--color-text);
+    font-size: 1rem;
+  }
+
+  .newsletter-input::placeholder {
+    color: var(--color-text);
+    opacity: 0.5;
+  }
+
+  .newsletter-input:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
+  }
+
+  .btn-newsletter {
+    background: var(--color-accent);
+    color: var(--color-text);
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+  }
+
+  .btn-newsletter:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  }
+
+  @media (max-width: 768px) {
+    .newsletter {
+      padding: 2rem 1rem;
+    }
+
+    .newsletter-heading {
+      font-size: 1.5rem;
+    }
+
+    .newsletter-form {
+      flex-direction: column;
+    }
+
+    .btn-newsletter {
+      width: 100%;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Newsletter",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Join the Just Start Community"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Get tips, stories, and updates from young business owners"
+    }
+  ]
+}
+{% endschema %}

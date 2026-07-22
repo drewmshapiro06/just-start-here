@@ -1,0 +1,23 @@
+name = "Just Start"
+description = "A modern theme for the Just Start candy business kit"
+author = "Just Start"
+category = "Shopify Free"
+license = "Proprietary"
+
+[template]
+# Liquid templates to include
+index = "index"
+product = "product"
+collection = "collection"
+cart = "cart"
+page = "page"
+
+[theme]
+version = "1.0.0"
+requires_shopify_version = ">=2020-01"
+api_version = "2024-01"
+
+[settings]
+primary_color = "#D7263D"
+secondary_color = "#2A6F97"
+accent_color = "#F7B32B"

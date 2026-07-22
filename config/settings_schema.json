@@ -1,0 +1,108 @@
+[
+  {
+    "name": "Color & Theme",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_primary",
+        "label": "Primary Color (Brand Red)",
+        "default": "#D7263D"
+      },
+      {
+        "type": "color",
+        "id": "color_secondary",
+        "label": "Secondary Color (Berry Blue)",
+        "default": "#2A6F97"
+      },
+      {
+        "type": "color",
+        "id": "color_accent",
+        "label": "Accent Color (Yellow)",
+        "default": "#F7B32B"
+      },
+      {
+        "type": "color",
+        "id": "color_text",
+        "label": "Text Color",
+        "default": "#2B2B2B"
+      },
+      {
+        "type": "color",
+        "id": "color_light",
+        "label": "Light Background",
+        "default": "#FFFBF5"
+      }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "font_picker",
+        "id": "type_header_font",
+        "label": "Heading Font",
+        "default": "helvetica_n4"
+      },
+      {
+        "type": "font_picker",
+        "id": "type_body_font",
+        "label": "Body Font",
+        "default": "helvetica_n4"
+      }
+    ]
+  },
+  {
+    "name": "Header",
+    "settings": [
+      {
+        "type": "text",
+        "id": "logo_text",
+        "label": "Logo Text",
+        "default": "JUST START"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_cart_count",
+        "label": "Show Cart Item Count",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Footer",
+    "settings": [
+      {
+        "type": "text",
+        "id": "footer_text",
+        "label": "Footer Copyright Text",
+        "default": "© 2026 Just Start. All rights reserved."
+      },
+      {
+        "type": "text",
+        "id": "footer_links",
+        "label": "Footer Links (comma-separated)",
+        "default": "About,Shipping Policy,Return Policy,Privacy"
+      }
+    ]
+  },
+  {
+    "name": "Features",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "enable_animations",
+        "label": "Enable Animations",
+        "default": true
+      },
+      {
+        "type": "range",
+        "id": "products_per_row",
+        "min": 2,
+        "max": 4,
+        "step": 1,
+        "label": "Products Per Row",
+        "default": 3
+      }
+    ]
+  }
+]

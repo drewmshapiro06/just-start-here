@@ -1,0 +1,48 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "heading": "Start Your Candy Business Today",
+        "subheading": "Everything you need to begin your entrepreneurial journey",
+        "button_text": "Get Your Kit",
+        "button_link": "/products/candy-kit"
+      }
+    },
+    "featured_products": {
+      "type": "featured-products",
+      "settings": {
+        "title": "Our Popular Kits",
+        "products_to_show": 6
+      }
+    },
+    "how_it_works": {
+      "type": "how-it-works",
+      "settings": {
+        "title": "How Just Start Works",
+        "step1_title": "Make",
+        "step1_desc": "Package 4 candy belts in each resealable bag",
+        "step2_title": "Tell",
+        "step2_desc": "Share your business with friends and family",
+        "step3_title": "Sell",
+        "step3_desc": "Start selling at $3 per bag",
+        "step4_title": "Track",
+        "step4_desc": "Use our tracker to watch your profit grow"
+      }
+    },
+    "testimonials": {
+      "type": "testimonials",
+      "settings": {
+        "title": "What Young Entrepreneurs Say"
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "Join the Just Start Community",
+        "description": "Get tips, stories, and updates from young business owners"
+      }
+    }
+  },
+  "order": ["hero", "featured_products", "how_it_works", "testimonials", "newsletter"]
+}

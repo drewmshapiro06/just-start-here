@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#D7263D">
+  
+  <title>{{ page_title }}</title>
+  {% if page_description %}
+    <meta name="description" content="{{ page_description | escape }}">
+  {% endif %}
+  
+  {{ content_for_header }}
+  
+  <link rel="stylesheet" href="{{ 'base.css' | asset_url }}">
+  {% if settings.enable_animations %}
+    <link rel="stylesheet" href="{{ 'animations.css' | asset_url }}">
+  {% endif %}
+  
+  {% unless settings.type_header_font.system? %}
+    <link rel="preload" as="font" href="{{ settings.type_header_font | font_url }}" type="font/woff2" crossorigin>
+  {% endunless %}
+  
+  {% unless settings.type_body_font.system? %}
+    <link rel="preload" as="font" href="{{ settings.type_body_font | font_url }}" type="font/woff2" crossorigin>
+  {% endunless %}
+  
+  <style>
+    {% capture fonts_css %}
+      {% unless settings.type_header_font.system? %}
+        @font-face {
+          font-display: swap;
+          font-family: {{ settings.type_header_font.family }};
+          src: url({{ settings.type_header_font | font_url }}) format('woff2');
+          font-weight: {{ settings.type_header_font.weight }};
+          font-style: {{ settings.type_header_font.style }};
+        }
+      {% endunless %}
+      
+      {% unless settings.type_body_font.system? %}
+        @font-face {
+          font-display: swap;
+          font-family: {{ settings.type_body_font.family }};
+          src: url({{ settings.type_body_font | font_url }}) format('woff2');
+          font-weight: {{ settings.type_body_font.weight }};
+          font-style: {{ settings.type_body_font.style }};
+        }
+      {% endunless %}
+
+      :root {
+        --font-body-family: {{ settings.type_body_font.family }}, {{ settings.type_body_font.fallback_families }};
+        --font-body-style: {{ settings.type_body_font.style }};
+        --font-body-weight: {{ settings.type_body_font.weight }};
+        
+        --font-heading-family: {{ settings.type_header_font.family }}, {{ settings.type_header_font.fallback_families }};
+        --font-heading-style: {{ settings.type_header_font.style }};
+        --font-heading-weight: {{ settings.type_header_font.weight }};
+        
+        --color-primary: {{ settings.color_primary }};
+        --color-secondary: {{ settings.color_secondary }};
+        --color-accent: {{ settings.color_accent }};
+        --color-text: {{ settings.color_text }};
+        --color-light: {{ settings.color_light }};
+      }
+    {% endcapture %}
+    {{ fonts_css | strip_newlines }}
+  </style>
+</head>
+
+<body class="template-{{ request.page_type | handle }}">
+  {% section 'header' %}
+  
+  <main id="MainContent" role="main">
+    {{ content_for_layout }}
+  </main>
+  
+  {% section 'footer' %}
+  
+  <script src="{{ 'index.js' | asset_url }}" defer="defer"></script>
+</body>
+</html>

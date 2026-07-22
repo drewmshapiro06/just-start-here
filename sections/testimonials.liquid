@@ -1,0 +1,146 @@
+<section class="testimonials">
+  <div class="container">
+    <h2 class="section-title">{{ section.settings.title }}</h2>
+
+    <div class="testimonials-grid">
+      {% for block in section.blocks %}
+        <div class="testimonial-card">
+          <div class="testimonial-stars">
+            {% for i in (1..block.settings.rating) %}
+              ⭐
+            {% endfor %}
+          </div>
+          <p class="testimonial-text">{{ block.settings.text }}</p>
+          <p class="testimonial-author">— {{ block.settings.author }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<style>
+  .testimonials {
+    padding: 4rem 1.5rem;
+    background: white;
+  }
+
+  .section-title {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 3rem;
+    color: var(--color-text);
+  }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+  }
+
+  .testimonial-card {
+    background: var(--color-light);
+    padding: 2rem;
+    border-radius: 8px;
+    border-left: 4px solid var(--color-accent);
+  }
+
+  .testimonial-stars {
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+  }
+
+  .testimonial-text {
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+    color: var(--color-text);
+    font-style: italic;
+  }
+
+  .testimonial-author {
+    font-weight: 600;
+    color: var(--color-primary);
+    font-size: 0.95rem;
+  }
+
+  @media (max-width: 768px) {
+    .testimonials {
+      padding: 2rem 1rem;
+    }
+
+    .testimonials-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Testimonials",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title",
+      "default": "What Young Entrepreneurs Say"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "settings": [
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Author Name",
+          "default": "Jane Doe"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Testimonial Text",
+          "default": "This business kit was amazing! I made my first sale in just a few hours."
+        },
+        {
+          "type": "range",
+          "id": "rating",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "label": "Rating",
+          "default": 5
+        }
+      ]
+    }
+  ],
+  "preset": {
+    "blocks": [
+      {
+        "type": "testimonial",
+        "settings": {
+          "author": "Sarah M.",
+          "text": "I was nervous about starting, but this kit made it so easy! I sold 20 bags on my first day.",
+          "rating": 5
+        }
+      },
+      {
+        "type": "testimonial",
+        "settings": {
+          "author": "Alex T.",
+          "text": "The quick start guide is perfect. I didn't need to read anything complicated.",
+          "rating": 5
+        }
+      },
+      {
+        "type": "testimonial",
+        "settings": {
+          "author": "Jordan L.",
+          "text": "Best entrepreneurship learning experience ever. Actually making money!",
+          "rating": 5
+        }
+      }
+    ]
+  }
+}
+{% endschema %}

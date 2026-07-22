@@ -1,0 +1,65 @@
+{
+  "general": {
+    "404": {
+      "title": "Page not found",
+      "subtext": "The page you're looking for doesn't exist."
+    },
+    "search": {
+      "title": "Search",
+      "placeholder": "Search our store...",
+      "results": "Showing {count} results for '{query}'",
+      "no_results": "No products found matching '{query}'"
+    }
+  },
+  "header": {
+    "cart": "Cart",
+    "search": "Search",
+    "menu": "Menu"
+  },
+  "product": {
+    "add_to_cart": "Add to cart",
+    "sold_out": "Sold out",
+    "unavailable": "Unavailable",
+    "price": "Price",
+    "select_options": "Select options",
+    "quantity": "Quantity",
+    "share": "Share"
+  },
+  "cart": {
+    "title": "Shopping Cart",
+    "empty": "Your cart is empty",
+    "subtotal": "Subtotal",
+    "shipping": "Shipping",
+    "tax": "Tax",
+    "total": "Total",
+    "continue_shopping": "Continue shopping",
+    "checkout": "Checkout",
+    "update": "Update cart"
+  },
+  "footer": {
+    "newsletter": "Newsletter",
+    "follow_us": "Follow us",
+    "contact": "Contact",
+    "about": "About",
+    "policies": "Policies"
+  },
+  "sections": {
+    "hero": {
+      "title": "Hero"
+    },
+    "featured_products": {
+      "title": "Featured Products"
+    },
+    "how_it_works": {
+      "title": "How It Works"
+    },
+    "testimonials": {
+      "title": "Testimonials"
+    },
+    "newsletter": {
+      "title": "Newsletter",
+      "heading": "Join our community",
+      "description": "Get exclusive tips and updates"
+    }
+  }
+}
